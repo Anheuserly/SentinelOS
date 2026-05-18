@@ -1,0 +1,169 @@
+project:
+  name: SentinelOS
+  current_state: phase_1_visual_foundation
+  goal: fully_functional_ai_airspace_security_platform
+
+what_is_already_done:
+  repository:
+    - monorepo folder structure
+    - Docker Compose scaffold
+    - environment examples
+    - validation script
+    - architecture documentation
+  frontend:
+    - tactical command dashboard
+    - working sidebar navigation
+    - pages for tactical map, live feeds, tracking, alerts, AI analysis, reports, geofencing, health, and settings
+    - responsive dark operator UI
+  backend:
+    - Go service skeleton
+    - health endpoint
+    - status endpoint
+    - WebSocket heartbeat endpoint
+  ai_engine:
+    - FastAPI skeleton
+    - health endpoint
+    - detection endpoint contract
+
+missing_for_full_functionality:
+  local_tooling:
+    priority: critical
+    missing:
+      - Docker Desktop
+      - Go toolchain
+    why_it_matters:
+      - Docker is required to run PostgreSQL, Redis, backend, frontend, and AI services together.
+      - Go is required to format, test, and run the backend locally.
+  real_data_contracts:
+    priority: critical
+    missing:
+      - shared detection event schema
+      - shared alert event schema
+      - shared drone track schema
+      - shared camera feed schema
+      - shared report schema
+    implementation:
+      - add backend operational snapshot API
+      - add typed frontend API client
+      - add frontend hooks for backend data
+      - later replace mock data with database-backed data
+  ai_detection_mvp:
+    priority: critical
+    missing:
+      - video upload endpoint
+      - OpenCV frame extraction
+      - YOLO inference integration
+      - bounding box rendering
+      - detection log persistence
+      - sample drone video dataset
+    first_success_metric: uploaded video produces timestamped drone detections visible in dashboard
+  realtime_pipeline:
+    priority: high
+    missing:
+      - backend event ingestion endpoint
+      - AI engine event publisher
+      - Redis stream or pub/sub integration
+      - frontend WebSocket subscription
+      - reconnect and stale-feed handling
+  persistence:
+    priority: high
+    missing:
+      - PostgreSQL migrations
+      - camera table
+      - detection table
+      - alert table
+      - track table
+      - report table
+      - audit log table
+  authentication_and_security:
+    priority: high
+    missing:
+      - login flow
+      - JWT issuing and validation
+      - RBAC roles
+      - operator audit logs
+      - secure WebSocket auth
+      - rate limiting
+  frontend_functionality:
+    priority: high
+    missing:
+      - real API-backed dashboard data
+      - video upload and playback page
+      - bounding box overlay renderer
+      - live WebSocket updates
+      - camera configuration forms
+      - alert acknowledgement workflow
+      - report generation workflow
+      - settings persistence
+  tracking_and_intelligence:
+    priority: medium
+    missing:
+      - multi-object tracker
+      - stable track IDs
+      - velocity and heading estimation
+      - formation detection
+      - threat scoring
+      - AI-generated summaries
+  deployment:
+    priority: medium
+    missing:
+      - production Dockerfiles tuned for GPU hosts
+      - nginx reverse proxy
+      - HTTPS
+      - Kubernetes manifests
+      - GPU server deployment notes
+      - backup and restore plan
+  product_readiness:
+    priority: medium
+    missing:
+      - seeded demo scenario
+      - operator onboarding
+      - client/site management
+      - pricing/package model
+      - investor demo script
+
+recommended_next_implementation_order:
+  step_1:
+    name: operational_snapshot_api
+    outcome: frontend reads real backend endpoint for dashboard data
+    files:
+      - backend/internal/api/router.go
+      - frontend/src/services/apiClient.ts
+      - frontend/src/hooks/useOperationalSnapshot.ts
+  step_2:
+    name: video_detection_mvp
+    outcome: upload a video and return placeholder-to-YOLO detections
+    files:
+      - ai-engine/app/main.py
+      - ai-engine/detection/detector.py
+      - frontend/src/pages/operations/OperationsPage.tsx
+  step_3:
+    name: event_streaming
+    outcome: AI detections appear live in dashboard through backend WebSocket
+    files:
+      - backend/internal/websocket/hub.go
+      - backend/internal/api/router.go
+      - frontend/src/hooks/useRealtimeEvents.ts
+  step_4:
+    name: persistence
+    outcome: detections, alerts, reports, cameras, and tracks survive restart
+    files:
+      - backend/internal/database
+      - infrastructure/docker
+  step_5:
+    name: auth_and_operator_workflows
+    outcome: real login, roles, audit logs, alert acknowledgement, report approval
+
+current_turn_implementation:
+  focus: step_1_operational_snapshot_api
+  reason: >
+    Before adding YOLO and databases, the app needs a stable contract between
+    frontend and backend. This makes the UI ready for real data without waiting
+    for the full AI pipeline.
+
+rules_for_future_codex_work:
+  - never remove the safety boundary around monitoring and coordination software
+  - prefer real service contracts over more static mock UI
+  - every new feature must include a validation step
+  - keep pages dense and operational, not marketing-like
+  - keep each module documented when it is added

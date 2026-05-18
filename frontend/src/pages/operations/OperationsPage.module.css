@@ -1,0 +1,609 @@
+.page {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(75, 156, 191, 0.22);
+  border-radius: 8px;
+  background: rgba(3, 15, 25, 0.9);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.titleIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 8px;
+  color: #061018;
+  background: linear-gradient(135deg, #22d3ee, #34f18d);
+}
+
+.header h1,
+.panelTitle h2 {
+  margin: 0;
+  color: #edf7fb;
+  letter-spacing: 0;
+}
+
+.header h1 {
+  font-size: 1.35rem;
+}
+
+.header p {
+  max-width: 760px;
+  margin: 5px 0 0;
+  color: #9fb2bb;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.headerActions button,
+.mapControls button,
+.alertCommand button,
+.largeFeed footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(75, 156, 191, 0.22);
+  border-radius: 6px;
+  color: #dceaf0;
+  background: rgba(1, 9, 16, 0.76);
+}
+
+.mapWorkstation,
+.twoColumn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 14px;
+}
+
+.fullMap,
+.panel,
+.analysisCard,
+.largeFeed,
+.alertCommand {
+  border: 1px solid rgba(75, 156, 191, 0.22);
+  border-radius: 8px;
+  background: rgba(3, 15, 25, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.fullMap {
+  overflow: hidden;
+}
+
+.mapControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border-bottom: 1px solid rgba(75, 156, 191, 0.14);
+}
+
+.mapCanvas {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(38, 134, 170, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 134, 170, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.16), transparent 28%),
+    #061018;
+  background-size: 52px 52px;
+}
+
+.mapCanvas::before {
+  position: absolute;
+  inset: 8%;
+  content: '';
+  border: 1px dashed rgba(34, 211, 238, 0.34);
+  border-radius: 50%;
+}
+
+.mapRingOne,
+.mapRingTwo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px dashed rgba(34, 211, 238, 0.36);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mapRingOne {
+  width: 520px;
+  height: 260px;
+}
+
+.mapRingTwo {
+  width: 760px;
+  height: 420px;
+}
+
+.geoFenceShape {
+  position: absolute;
+  left: 42%;
+  top: 41%;
+  display: grid;
+  width: 220px;
+  height: 120px;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 30%, 86% 86%, 30% 100%, 0 60%, 10% 20%);
+  color: #ffd43b;
+  background: rgba(255, 212, 59, 0.16);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.mapNodeA,
+.mapNodeB,
+.mapNodeC {
+  position: absolute;
+  padding: 8px 10px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: #ff454b;
+  background: rgba(3, 15, 25, 0.9);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mapNodeA {
+  right: 18%;
+  top: 25%;
+}
+
+.mapNodeB {
+  right: 14%;
+  bottom: 22%;
+}
+
+.mapNodeC {
+  left: 22%;
+  bottom: 35%;
+  color: #34f18d;
+}
+
+.stackPanel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(75, 156, 191, 0.14);
+}
+
+.panelTitle h2 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.panelTitle svg {
+  color: #22d3ee;
+}
+
+.panelBody {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.toggleRow,
+.zoneRow,
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(75, 156, 191, 0.13);
+  border-radius: 6px;
+  color: #dceaf0;
+  background: rgba(7, 24, 36, 0.74);
+}
+
+.toggleRow strong,
+.zoneRow strong,
+.enabled {
+  color: #34f18d;
+  font-size: 0.78rem;
+}
+
+.metricGrid,
+.threeColumn,
+.healthGrid,
+.alertCommandGrid {
+  display: grid;
+  gap: 14px;
+}
+
+.metricGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metricGrid article {
+  min-height: 88px;
+  padding: 14px;
+  border: 1px solid rgba(75, 156, 191, 0.14);
+  border-radius: 8px;
+  background: rgba(7, 24, 36, 0.74);
+}
+
+.metricGrid span,
+.analysisCard span,
+.settingRow span {
+  display: block;
+  color: #9fb2bb;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.metricGrid strong,
+.analysisCard strong {
+  display: block;
+  margin-top: 10px;
+  color: #edf7fb;
+  font-size: 1.5rem;
+}
+
+.feedWall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.largeFeed {
+  overflow: hidden;
+}
+
+.largeFeed header,
+.largeFeed footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 12px;
+  color: #dceaf0;
+  font-size: 0.78rem;
+}
+
+.largeFeed header strong {
+  padding: 3px 7px;
+  border-radius: 4px;
+  color: #ffffff;
+  background: #c23d42;
+}
+
+.feedImage {
+  position: relative;
+  height: 240px;
+  background:
+    linear-gradient(15deg, rgba(255, 255, 255, 0.08), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.055) 1px, transparent 1px, transparent 4px),
+    #1a252b;
+  filter: grayscale(0.7);
+}
+
+.greenBox,
+.redBox {
+  position: absolute;
+  left: 38%;
+  top: 30%;
+  display: grid;
+  width: 92px;
+  height: 70px;
+  place-items: start center;
+  padding-top: 6px;
+  border: 1px solid currentColor;
+  color: #34f18d;
+  font-weight: 800;
+}
+
+.redBox {
+  color: #ff454b;
+}
+
+.table {
+  overflow-x: auto;
+  padding: 12px;
+}
+
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(110px, 1fr));
+  align-items: center;
+  min-width: 920px;
+  min-height: 42px;
+  border-bottom: 1px solid rgba(75, 156, 191, 0.12);
+  color: #c8d5db;
+  font-size: 0.78rem;
+}
+
+.tableHeader {
+  color: #22d3ee;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.predictionCard {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  color: #edf7fb;
+}
+
+.predictionCard svg {
+  color: #ff454b;
+}
+
+.predictionCard p,
+.analysisCard p {
+  margin: 0;
+  color: #9fb2bb;
+  line-height: 1.5;
+}
+
+.alertCommandGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.alertCommand {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 112px;
+  padding: 16px;
+}
+
+.alertCommand svg {
+  color: #ff454b;
+}
+
+.alertCommand strong,
+.alertCommand span {
+  display: block;
+}
+
+.alertCommand span {
+  margin-top: 4px;
+  color: #9fb2bb;
+}
+
+.workflow,
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.workflowStep,
+.pipelineNode {
+  display: grid;
+  min-height: 92px;
+  place-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(75, 156, 191, 0.16);
+  border-radius: 8px;
+  color: #dceaf0;
+  background: rgba(7, 24, 36, 0.74);
+  text-align: center;
+}
+
+.workflowStep span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: #061018;
+  background: #22d3ee;
+  font-weight: 800;
+}
+
+.threeColumn {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.analysisCard {
+  min-height: 170px;
+  padding: 18px;
+}
+
+.analysisCard svg {
+  color: #22d3ee;
+}
+
+.pipelineNode svg {
+  color: #34f18d;
+}
+
+.uploadWorkbench {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto minmax(220px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.authWorkbench {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, 240px) auto minmax(220px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.authWorkbench input,
+.authWorkbench button {
+  min-height: 42px;
+  border: 1px solid rgba(75, 156, 191, 0.22);
+  border-radius: 6px;
+  color: #dceaf0;
+  background: rgba(1, 9, 16, 0.76);
+}
+
+.authWorkbench input {
+  width: 100%;
+  padding: 0 12px;
+}
+
+.authWorkbench button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.authWorkbench strong {
+  color: #22d3ee;
+  font-size: 0.82rem;
+}
+
+.actionWorkbench {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+}
+
+.actionWorkbench button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(75, 156, 191, 0.22);
+  border-radius: 6px;
+  color: #dceaf0;
+  background: rgba(1, 9, 16, 0.76);
+}
+
+.actionWorkbench strong {
+  color: #22d3ee;
+}
+
+.uploadWorkbench label,
+.uploadWorkbench button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(75, 156, 191, 0.22);
+  border-radius: 6px;
+  color: #dceaf0;
+  background: rgba(1, 9, 16, 0.76);
+}
+
+.uploadWorkbench label {
+  cursor: pointer;
+}
+
+.uploadWorkbench input {
+  display: none;
+}
+
+.uploadWorkbench strong {
+  color: #22d3ee;
+  font-size: 0.82rem;
+}
+
+.detectionResult {
+  display: grid;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.detectionResult p {
+  margin: 0;
+  color: #9fb2bb;
+}
+
+.zoneRow {
+  margin: 12px 14px;
+}
+
+.ruleBuilder {
+  display: grid;
+  gap: 10px;
+}
+
+.healthGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.settingRow {
+  display: grid;
+  grid-template-columns: 1fr auto 20px;
+}
+
+.settingRow strong {
+  color: #22d3ee;
+}
+
+@media (max-width: 1280px) {
+  .mapWorkstation,
+  .twoColumn,
+  .feedWall,
+  .threeColumn,
+  .healthGrid,
+  .alertCommandGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow,
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .metricGrid,
+  .workflow,
+  .pipeline,
+  .uploadWorkbench,
+  .authWorkbench {
+    grid-template-columns: 1fr;
+  }
+
+  .mapCanvas {
+    min-height: 480px;
+  }
+}

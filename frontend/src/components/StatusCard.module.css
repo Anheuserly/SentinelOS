@@ -1,0 +1,29 @@
+.card {
+  min-height: 132px;
+  padding: 18px;
+  border: 1px solid rgba(121, 161, 167, 0.2);
+  border-radius: 8px;
+  background: rgba(8, 20, 29, 0.92);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9fb8bc;
+  font-size: 0.82rem;
+}
+
+.card strong {
+  display: block;
+  margin-top: 18px;
+  color: #ffffff;
+  font-size: 1.8rem;
+}
+
+.card p {
+  margin: 8px 0 0;
+  color: #9fb8bc;
+  line-height: 1.45;
+}
+

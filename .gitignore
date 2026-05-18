@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+
+# Environment
+.env
+*.env.local
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Builds
+dist/
+build/
+coverage/
+bin/
+
+# Data and model artifacts
+datasets/raw/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.avi
+*.mov
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+

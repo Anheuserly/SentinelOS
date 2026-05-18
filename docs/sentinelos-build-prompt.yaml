@@ -1,0 +1,166 @@
+project:
+  name: SentinelOS
+  tagline: AI Operating System for Autonomous Airspace Security
+  positioning: >
+    Enterprise airspace monitoring, drone detection, tracking, threat intelligence,
+    and response coordination software for industrial, airport, smart-city, and
+    critical infrastructure security teams.
+
+strategic_boundary:
+  build:
+    - AI-powered drone detection
+    - multi-camera surveillance dashboards
+    - object tracking and swarm behavior analysis
+    - geospatial visualization
+    - alerting and incident reporting
+    - operator workflow automation
+    - edge AI deployment support
+  avoid_initially:
+    - weapons manufacturing
+    - missile systems
+    - interceptor control
+    - RF jamming implementation
+    - autonomous kinetic response
+  recommended_pitch: AI infrastructure for autonomous aerial threat monitoring and coordination.
+
+target_visual_direction:
+  reference: high-density tactical command center
+  traits:
+    - dark professional security UI
+    - left operational navigation
+    - top system status strip
+    - large tactical map
+    - drone markers with altitude and speed
+    - restricted-zone visualization
+    - right-side alert intelligence rail
+    - multi-camera live feed grid
+    - event timeline
+    - system health telemetry
+    - threat statistics
+
+architecture:
+  frontend:
+    framework: React
+    language: TypeScript
+    styling: CSS Modules
+    visualization:
+      - Three.js for radar and swarm visualization
+      - CesiumJS for geospatial tracking
+    near_term_modules:
+      - dashboard shell
+      - tactical map
+      - camera feed panels
+      - alert center
+      - drone tracking table
+      - AI summary panel
+  backend:
+    language: Go
+    responsibilities:
+      - REST API gateway
+      - WebSocket event stream
+      - authentication and RBAC
+      - event persistence
+      - alert orchestration
+  ai_engine:
+    language: Python
+    frameworks:
+      - OpenCV
+      - PyTorch
+      - Ultralytics YOLO
+    responsibilities:
+      - uploaded video inference
+      - live frame inference
+      - bounding-box generation
+      - detection logs
+      - tracking IDs
+      - threat classification
+  data:
+    primary_database: PostgreSQL
+    realtime_cache: Redis
+    event_stream_future: Redis Streams or Kafka
+  infrastructure:
+    local: Docker Compose
+    production: Linux GPU server
+    future: Kubernetes with GPU nodes
+
+roadmap:
+  phase_1_foundation:
+    goal: Make the monorepo runnable and visually credible.
+    deliverables:
+      - service skeletons
+      - Docker Compose
+      - environment examples
+      - tactical dashboard mock data
+      - documentation
+    validation:
+      - frontend lint and build pass
+      - AI engine compiles
+      - backend tests pass when Go is installed
+  phase_2_detection_mvp:
+    goal: Detect drones from uploaded videos.
+    deliverables:
+      - upload endpoint
+      - YOLO inference service
+      - bounding-box output
+      - detection JSON logs
+      - dashboard playback view
+    validation:
+      - sample video produces timestamped detections
+      - false-positive notes are recorded
+      - inference latency is measured
+  phase_3_realtime_pipeline:
+    goal: Stream detections from live or simulated camera feeds.
+    deliverables:
+      - WebSocket detection events
+      - Redis event channel
+      - live dashboard updates
+      - feed health checks
+    validation:
+      - dashboard receives live events
+      - reconnect behavior works
+      - event schema is stable
+  phase_4_tracking:
+    goal: Assign stable IDs and movement paths.
+    deliverables:
+      - multi-object tracker
+      - velocity estimates
+      - track history
+      - map overlays
+    validation:
+      - object IDs remain stable across frames
+      - paths render without UI overlap
+  phase_5_intelligence:
+    goal: Add AI-assisted operator insight.
+    deliverables:
+      - threat score
+      - swarm formation detection
+      - AI incident summaries
+      - report generation
+    validation:
+      - summaries cite event evidence
+      - threat scores are explainable
+  phase_6_enterprise:
+    goal: Prepare for multi-site customers.
+    deliverables:
+      - RBAC
+      - audit logs
+      - site and camera management
+      - deployment hardening
+      - edge AI plan
+    validation:
+      - secure auth flows
+      - documented operations
+      - production deployment checklist
+
+engineering_rules:
+  - work step by step
+  - validate each phase before the next phase
+  - keep modules replaceable and testable
+  - prefer real contracts over throwaway demos
+  - use environment variables for configuration
+  - document each module as it is created
+  - keep frontend responsive and information-dense
+  - avoid inline styles in React components
+  - keep defense posture focused on monitoring and coordination
+
+first_success_metric: AI detects a drone in uploaded or simulated video and displays the detection in the dashboard.
